@@ -16,7 +16,21 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+// Configuration CORS
+const allowedOrigins = (
+    process.env.CORS_ORIGINS || 'http://localhost:5173'
+).split(',').map(origin => origin.trim());
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    }
+}));
+
 app.use(express.json());
 
 // Connexion MongoDB
@@ -26,6 +40,14 @@ connectDB();
 app.get('/', (req, res) => {
     res.status(200).json({
         message: 'TaskManager API is running!'
+    });
+});
+
+// Route de vérification pour Render
+app.get('/api/health', (req, res) => {
+    res.status(200).json({
+        status: 'OK',
+        message: 'TaskManager API is healthy!'
     });
 });
 
