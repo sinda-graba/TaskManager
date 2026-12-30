@@ -12,7 +12,6 @@ function App() {
         <BrowserRouter>
             <Routes>
 
-                <Route path="/" element={<h1>TaskManager</h1>} />
 
                 <Route path="/register" element={<Register />} />
 
