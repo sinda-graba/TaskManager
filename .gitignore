@@ -1,0 +1,15 @@
+# Backend et Frontend
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Fichiers générés
+dist/
+build/
+
+# Logs
+*.log
+
+# Système
+.DS_Store
