@@ -29,7 +29,7 @@ function Register() {
 
             alert('Compte créé avec succès !');
 
-            navigate('/login');
+            navigate('/');
 
         } catch (error) {
             setError(
@@ -130,7 +130,7 @@ function Register() {
                 {/* Lien connexion */}
                 <div className="auth-footer">
                     Vous avez déjà un compte ?
-                    <Link to="/login">Se connecter</Link>
+                    <Link to="/">Se connecter</Link>
                 </div>
 
             </div>
