@@ -9,7 +9,7 @@ function ProtectedRoute({ children }) {
 
     // Si aucun token, redirection vers Login
     if (!token) {
-        return <Navigate to="/login" replace />;
+        return <Navigate to="/" replace />;
     }
 
     // Sinon, autoriser l'accès
